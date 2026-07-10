@@ -1,4 +1,6 @@
+import { useState } from "react";
 import "./App.css";
+import mapLocationNew from "./assets/Map Location New.jpg";
 
 import CountUp from "react-countup";
 import interior1 from "./assets/Interior/1.jpg";
@@ -30,11 +32,12 @@ import interior26 from "./assets/Interior/26.jpg";
 import interior27 from "./assets/Interior/27.jpg";
 import interior28 from "./assets/Interior/28.jpg";
 import interior29 from "./assets/Interior/29.jpg";
-import mapLocationNew from "./assets/Map Location New.jpg";
-import ext1 from "./assets/Exterior/ext1.jpg";
+import ext01 from "./assets/Exterior/Ext01.jpg";
+import ext10 from "./assets/Exterior/Ext10.jpg";
+import ext02 from "./assets/Exterior/Ext02.jpg";
 import ext2 from "./assets/Exterior/ext2.jpg";
-import ext3 from "./assets/Exterior/ext3.jpg";
-import ext4 from "./assets/Exterior/ext4.jpg";
+import ext3 from "./assets/Exterior/Ext33.jpg";
+import ext5 from "./assets/Exterior/Ext5.jpg";
 import butterChicken from "./assets/Butter Chhicken.webp";
 import chickenTikka from "./assets/Chicken Tikka Masala.jpg";
 import lambCurry from "./assets/Lamb-Curry.jpg";
@@ -71,6 +74,7 @@ import chickenVindalo from "./assets/Chicken Vindalo.jpg";
 import butterNaan from "./assets/Butter Naan.jpg";
 
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
   const dishes = [
     {
       name: "Butter Chicken",
@@ -295,73 +299,66 @@ function App() {
 const whatsappNumber = "8617769034539"; 
 return (
     <>
-      <nav className="navbar">
-        <h2>Curry Masala Indian Restaurant</h2>
+    <nav className="navbar">
+  <h2>Curry Masala Indian Restaurant</h2>
 
-        <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#menu">Menu</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li><a href="#jobs">Jobs</a></li>
-        </ul>
-      </nav>
+  <button
+    className="menu-toggle"
+    onClick={() => setMenuOpen(!menuOpen)}
+  >
+    ☰
+  </button>
 
-      <section id="home" className="hero">
-        <h1>A Real Taste of Indian Street Food</h1>
-        <div className="badge-section">
-  <div className="badge">
-    <span className="badge-text">MEITUAN CERTIFIED</span>
-    <h2>#1 RANKED</h2>
-    <p>South East Asian Cuisine • Shijiazhuang</p>
-    <div className="badge-stats">
-      <div className="stat">
-        <span>⭐ 4.9</span>
-        <span>(950+ reviews)</span>
-      </div>
-      <div className="stat">
-        <span>🏆</span>
-        <span>Most Popular Among Expats</span>
-      </div>
-    </div>
-  </div>
-</div>
-<div className="trust-grid">
+  <ul className={menuOpen ? "nav-links active" : "nav-links"}>
+    <li><a href="#home" onClick={() => setMenuOpen(false)}>Home</a></li>
+    <li><a href="#menu" onClick={() => setMenuOpen(false)}>Menu</a></li>
+    <li><a href="#about" onClick={() => setMenuOpen(false)}>About</a></li>
+    <li><a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a></li>
+    <li><a href="#jobs" onClick={() => setMenuOpen(false)}>Jobs</a></li>
+  </ul>
+</nav>
 
-  <div className="trust-card">
-    <h3>🏆 #1 Foreign Restaurant</h3>
-    <p>Top Selling Foreign Restaurant on Meituan</p>
-  </div>
+      <section
+  id="home"
+  className="hero"
+  style={{
+    backgroundImage: `linear-gradient(rgba(0,0,0,0.20), rgba(0,0,0,0.30)), url(${ext01})`
+  }}
+>
 
-  <div className="trust-card">
-    <h3>🌏 #1 South East Asian Food</h3>
-    <p>Highest Rated South East Asian Cuisine</p>
+<div className="hero-content">
+
+<p className="hero-description">
+  Experience the Finest Indian & South East Asian Cuisine
+</p>
+
+<div className="hero-awards">
+
+  <div className="award-card">
+    <span className="award-icon">🏆</span>
+    <span>#1 RANKED</span>
   </div>
 
-  <div className="trust-card">
-    <h3>⭐ 4.9 Rating</h3>
-    <p>950+ Customer Reviews</p>
+  <div className="award-card">
+    <span className="award-icon">⭐</span>
+    <span>⭐ 4.9 ★ | 950+ Reviews</span>
   </div>
 
-  <div className="trust-card">
-    <h3>✅ Hygiene Certified</h3>
-    <p>Clean Kitchen & Food Safety Standards</p>
+  <div className="award-card">
+    <span className="award-icon">🏅</span>
+    <span>MOST POPULAR AMONG EXPATS</span>
   </div>
 
 </div>
-
-
-
-        <p>
-          Butter Chicken • Tandoori Specials • Fresh Naan • Rich Indian Curries
-        </p>
+</div>
 
         <a
   href={`https://wa.me/${whatsappNumber}`}
   target="_blank"
   rel="noreferrer"
 >
-  <button>Order on WhatsApp</button>
+  <button className="hero-btn">Order on WhatsApp</button>
+  
 </a>
       </section>
 
@@ -411,15 +408,114 @@ return (
           and traditional recipes.
         </p>
       </section>
+      <section id="reviews" className="reviews-section">
+
+<div className="reviews-header">
+
+<span className="reviews-small">
+Guest Experiences
+</span>
+
+<h2>What Our Guests Say</h2>
+
+<div className="reviews-divider">
+<span>✦ ✦</span>
+</div>
+
+</div>
+
+<div className="reviews-grid">
+
+<div className="review-card">
+
+<div className="review-top">
+
+<div className="review-avatar">P</div>
+
+<div className="review-user">
+<h3>Priya Sharma</h3>
+<p>India • Hebei Medical University</p>
+</div>
+
+<div className="review-stars">★★★★★</div>
+
+</div>
+
+<p className="review-text">
+"After two years in China, Curry Masala is the only place that truly reminds me of home. The Butter Chicken tastes exactly like Delhi."
+</p>
+
+<span className="review-food">
+TRIED: Butter Chicken • Garlic Naan
+</span>
+
+</div>
+
+<div className="review-card">
+
+<div className="review-top">
+
+<div className="review-avatar">M</div>
+
+<div className="review-user">
+<h3>Marcus Hoffmann</h3>
+<p>Germany • English Teacher</p>
+</div>
+
+<div className="review-stars">★★★★★</div>
+
+</div>
+
+<p className="review-text">
+"Best Indian restaurant in Shijiazhuang. Every visitor I bring here leaves impressed. Service is outstanding."
+</p>
+
+<span className="review-food">
+TRIED: Chicken Tikka • Garlic Rice
+</span>
+
+</div>
+
+<div className="review-card">
+
+<div className="review-top">
+
+<div className="review-avatar">L</div>
+
+<div className="review-user">
+<h3>Li Wei</h3>
+<p>China • Food Blogger</p>
+</div>
+
+<div className="review-stars">★★★★★</div>
+
+</div>
+
+<p className="review-text">
+"非常正宗的印度菜，环境很好，服务热情，是石家庄最好的印度餐厅。"
+</p>
+
+<span className="review-food">
+TRIED: Lamb Rogan Josh
+</span>
+
+</div>
+
+</div>
+
+</section>
 
      <section className="gallery-section">
   <h2>Our Restaurant</h2>
 
   <div className="gallery-grid">
-    <img src={ext1} alt="Restaurant Exterior" />
+    <img src={ext01} alt="Restaurant Exterior" />
+    <img src={ext10} alt="Restaurant Exterior" />
+    <img src={ext02} alt="Restaurant Exterior" />
     <img src={ext2} alt="Restaurant Exterior" />
-    <img src={ext3} alt="Restaurant Exterior" />
-    <img src={ext4} alt="Restaurant Exterior" />
+    <img src={ext3} alt="Restaurant Exterior" className="entrance-photo" />
+    <img src={ext5} alt="Restaurant Exterior" />
+    
   </div>
 </section>
 <section className="interior-section">
@@ -499,59 +595,133 @@ return (
 </section>
 
 <section id="jobs" className="jobs-section">
+
   <h2>We're Hiring</h2>
-
-  <h3>Available Positions</h3>
-
-  <ul>
-    <li>Indian Curry Chef</li>
-    <li>Tandoori Chef</li>
-    <li>Kitchen Helper</li>
-    <li>Waiter / Waitress</li>
-    <li>Restaurant Manager</li>
-    <li>All Rounder Chef</li>
-  </ul>
-
-  <p>
-    Interested candidates can apply using the form below.
+  <p className="jobs-subtitle">
+    Join the Curry Masala family and build your career with us.
   </p>
+
+  <div className="job-features">
+
+    <div className="job-box">
+      <div className="job-icon">👨‍🍳</div>
+      <h3>Open Positions</h3>
+      <p>
+        Indian Curry Chef<br/>
+        Tandoori Chef<br/>
+        Waiter / Waitress<br/>
+        Restaurant Manager
+      </p>
+    </div>
+
+    <div className="job-box">
+      <div className="job-icon">🏠</div>
+      <h3>Benefits</h3>
+      <p>
+        Free Accommodation<br/>
+        Staff Meals<br/>
+        Friendly Team
+      </p>
+    </div>
+
+    <div className="job-box">
+      <div className="job-icon">📄</div>
+      <h3>Legal Support</h3>
+      <p>
+        Work Permit<br/>
+        Visa Assistance
+      </p>
+    </div>
+
+    <div className="job-box">
+      <div className="job-icon">💰</div>
+      <h3>Salary</h3>
+      <p>
+        Competitive Pay<br/>
+        Performance Bonus
+      </p>
+    </div>
+
+  </div>
+
   <a
-  href="https://docs.google.com/forms/d/e/1FAIpQLSed8efNXNO4-XOLD30GKLhOACB9c0PXxWRINSNER3mT20CnJg/viewform"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="job-form-link"
->
-  Apply for a Job
-</a>
+    href="YOUR_GOOGLE_FORM_OR_WHATSAPP_LINK"
+    target="_blank"
+    rel="noreferrer"
+  >
+    <button className="apply-btn">
+      Apply on WhatsApp
+    </button>
+  </a>
 </section>
       <section id="contact" className="contact-section">
-        <h2>Contact & Address</h2>
+  <h2>Find Curry Masala</h2>
 
-        <p>
-          📍 Shop No. 24 Yuejin Road 17,
-          Changan District,
-          Shijiazhuang City,
-          Hebei, China 050000
-        </p>
+  <div className="contact-wrapper">
 
-        <p>📞 +86 17769034539</p>
+    {/* Map - Left side */}
+    <div className="luxury-map">
+      <div className="grid-line horizontal"></div>
+      <div className="grid-line vertical"></div>
 
-        <p>🕒 Open Daily: 11:00 AM – 11:00 PM</p>
-        <div style={{ textAlign: "center" }}>
-  <img
-  src={mapLocationNew}
-  alt="Restaurant Location Map"
-  style={{
-    width: "100%",
-    maxWidth: "900px",
-    height: "auto",
-    display: "block",
-    margin: "20px auto",
-    borderRadius: "12px"
-  }}
-/>
+      <div className="location-box">
+        Hebei Medical University
+      </div>
+
+      <div className="location-marker">
+        <div className="marker-inner"></div>
+      </div>
+
+      <div className="restaurant-label">
+        Curry Masala · Shop 24
+      </div>
+    </div>
+
+    {/* Info Cards - Right side */}
+    <div className="contact-info">
+  <div className="contact-card">
+
+  <h3>📍 Address</h3>
+
+  <p>
+    Shop No. 24 Yuejin Road 17<br />
+    Changan District<br />
+    Shijiazhuang City<br />
+    Hebei, China
+  </p>
+
+  <hr />
+
+  <h3>🕒 Opening Hours</h3>
+
+  <p>
+    Monday – Sunday<br />
+    11:00 AM – 11:00 PM
+  </p>
+<hr />
+
+<h3>📞 Call Us</h3>
+
+<p className="phone-number">
+  +86 17769034539
+</p>
+
+<a href="tel:+8617769034539" className="call-btn">
+  Call Now
+</a>
+  <a
+    href="https://uri.amap.com/search?keyword=河北省石家庄市长安区跃进路和华药东街交叉口路西"
+    target="_blank"
+    rel="noreferrer"
+    className="map-btn"
+  >
+    Open in Amap
+  </a>
+
 </div>
-      </section>
+    </div>
+  </div>
+</section>
 
 <a
   href="https://wa.me/8617769034539"
